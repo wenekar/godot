@@ -4739,8 +4739,10 @@ Error WaylandThread::init() {
 	}
 #endif // SOWRAP_ENABLED
 
-	if (libdecor_found) {
+	if (libdecor_found && !registry.xdg_decoration_manager) {
 		libdecor_context = libdecor_new(wl_display, (struct libdecor_interface *)&libdecor_interface);
+	} else if (libdecor_found) {
+		print_verbose("libdecor was found, but compositor supports server side decorations, skipping libdecor.");
 	} else {
 		print_verbose("libdecor not found. Client-side decorations disabled.");
 	}
